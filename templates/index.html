@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Demand Forecasting System</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#eef2f7;
+}
+
+.container{
+
+    width:800px;
+    margin:auto;
+    margin-top:30px;
+
+    background:white;
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 15px gray;
+}
+
+h1{
+    text-align:center;
+}
+
+input,select{
+
+    width:100%;
+    padding:10px;
+
+    margin-top:8px;
+    margin-bottom:12px;
+}
+
+button{
+
+    width:100%;
+    padding:12px;
+
+    background:green;
+    color:white;
+
+    border:none;
+    font-size:18px;
+}
+
+h2{
+    text-align:center;
+    color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Demand Forecasting System</h1>
+
+<form action="/predict" method="POST">
+
+<label>Store</label>
+
+<select name="store">
+{% for item in stores %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Product</label>
+
+<select name="product">
+{% for item in products %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Category</label>
+
+<select name="category">
+{% for item in categories %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Region</label>
+
+<select name="region">
+{% for item in regions %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Inventory Level</label>
+<input type="number" name="inventory">
+
+<label>Units Sold</label>
+<input type="number" name="units_sold">
+
+<label>Units Ordered</label>
+<input type="number" name="units_ordered">
+
+<label>Price</label>
+<input type="number" step="0.01" name="price">
+
+<label>Discount</label>
+<input type="number" step="0.01" name="discount">
+
+<label>Weather</label>
+
+<select name="weather">
+{% for item in weathers %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Promotion</label>
+
+<select name="promotion">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Competitor Pricing</label>
+<input type="number" step="0.01" name="competitor">
+
+<label>Seasonality</label>
+
+<select name="seasonality">
+{% for item in seasons %}
+<option value="{{item}}">{{item}}</option>
+{% endfor %}
+</select>
+
+<label>Epidemic</label>
+
+<select name="epidemic">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Year</label>
+<input type="number" name="year">
+
+<label>Month</label>
+<input type="number" name="month">
+
+<label>Day</label>
+<input type="number" name="day">
+
+<button type="submit">
+Predict Demand
+</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>
+Predicted Demand : {{ prediction }}
+</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
